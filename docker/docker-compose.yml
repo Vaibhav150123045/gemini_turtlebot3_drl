@@ -1,0 +1,18 @@
+services:
+  drl:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: turtlebot3-drl:jazzy
+    container_name: turtlebot3-drl
+    
+    ports:
+      - "6080:6040"
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+    volumes:
+      - ..:/root/turtlebot3_deepRL:rw
+    ipc: host
+    stdin_open: true
+    tty: true
